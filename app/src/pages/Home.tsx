@@ -1,20 +1,19 @@
 import SchoolImage from "../assets/hero.png";
-import { Link } from "react-router"
+import { Link } from "react-router-dom";
 import { Footer } from "../Components/Footer"
 // import { Navbar } from "../Components/Navbar"
 
 export const Home = () => {
   return(
     <div>
-      {/* <Navbar /> */}
       {/* HERO */}
-<section className="relative flex p-10 bg-linear-to-r from-[#172554] via-[#0e26485d] to-[#26354bbc] text-[#eaeaff] flex-col px-40 h-140 justify-center items-start gap-4 overflow-hidden">
+<section className="relative flex flex-col p-10 md:p-20 lg:p-40 bg-[#172554] text-[#eaeaff] h-auto md:h-140 justify-center items-start gap-4 overflow-hidden">
 
   {/* Right-side image */}
   <img
     src={SchoolImage}
     alt="Students"
-    className="absolute right-0 bottom-0 h-full object-contain object-bottom opacity-70 pointer-events-none"
+    className="hidden md:block absolute right-0 bottom-0 h-full object-contain object-bottom opacity-70 pointer-events-none "
     style={{
       maskImage: "linear-gradient(to right, transparent, black 25%)",
       WebkitMaskImage: "linear-gradient(to right, transparent, black 25%)"
@@ -23,23 +22,22 @@ export const Home = () => {
 
   {/* Text content */}
   <div className="relative z-10">
-    <div className="text-6xl font-bold mb-2">
+    <div className="text-4xl md:text-6xl font-bold mb-2">
       Inspiring Young Minds.
     </div>
 
-    <div className="text-6xl font-bold text-[#e78441]">
+    <div className="text-4xl md:text-6xl font-bold text-[#e78441]">
       Building Global Leaders.
     </div>
 
-    <p className="text-xl mt-5">
+    <p className="text-lg md:text-xl mt-5">
       Discover a learning environment where curiosity is encouraged,<br />
       creativity is nurtured, and every student is inspired to achieve their <br />
       full potential.
     </p>
   </div>
 
-  {/* Buttons */}
-  <div className="relative z-10 flex items-center gap-4">
+  <div className="relative z-10 flex flex-col md:flex-row items-center gap-4 mt-5">
     <Link to="/admissions" className="text-center cursor-pointer bg-[#f97316] text-white hover:bg-[#e78441] transition-colors duration-300 w-60 px-10 py-3 rounded-lg">
       Apply Now &#10230;
     </Link>
@@ -52,14 +50,14 @@ export const Home = () => {
 </section>
 
       {/* WELCOME */}
-            <section className="bg-white py-20" id="about">
-        <div className="mx-auto grid max-w-7xl items-center gap-20 px-6 md:grid-cols-[43%_57%] md:px-10">
+            <section className="bg-white py-10 md:py-20" id="about">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 md:grid-cols-2 md:px-10">
           <div>
             <span className="mb-4 block text-[11px] font-bold uppercase tracking-[2.3px] text-[#f97316]">
               Welcome to Raynott
             </span>
       
-            <h2 className="mb-6 text-4xl leading-[1.13] tracking-tight text-[#172554] md:text-[44px]">
+            <h2 className="mb-6 text-3xl md:text-4xl leading-[1.13] tracking-tight text-[#172554] md:text-[44px]">
               A place to question, create <span className="text-[#f97316]">&amp; grow.</span>
             </h2>
       
@@ -78,10 +76,10 @@ export const Home = () => {
               <hr className="mt-2 h-2 w-40 text-[#f97316] font-extrabold" />
           </div>
       
-          <div className="relative h-107.5">
+          <div className="relative h-80 md:h-107.5">
             <img
               src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85"
-              className="h-100 w-150 object-cover"
+              className="h-full w-full object-cover"
               alt="Teacher engaging students in a classroom"
             />
           </div>
@@ -89,12 +87,12 @@ export const Home = () => {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className=" py-10 mb-10 text-center" id="why">
+      <section className="py-10 mb-10 text-center" id="why">
         <div>
           <h1 className="mb-4 block text-[11px] font-bold uppercase tracking-[2.3px] text-[#f97316]">WHY RAYNOTT</h1>
-          <h1 className="text-4xl block font-semibold tracking-tight leading-[1.13] text-[#172554] md:text-[44px]">Learning that goes beyond textbooks</h1>
+          <h1 className="text-3xl md:text-4xl block font-semibold tracking-tight leading-[1.13] text-[#172554] md:text-[44px]">Learning that goes beyond textbooks</h1>
         </div>
-        <div className="flex gap-10 px-6 md:px-10 mt-10 mx-30">
+        <div className="flex flex-col md:flex-row gap-10 px-6 md:px-10 mt-10 mx-auto max-w-7xl">
           <div className="bg-[#f8fafc] px-5 border border-gray-200 py-5 rounded-lg shadow-lg w-full hover:shadow-xl hover:scale-105">
             <h1 className="text-[#172554] font-bold mb-2">Student-Centred</h1>
             <p className="text-slate-600 text-sm items-start">Every learner receives individual attention and opportunities to thrive.</p>
@@ -116,10 +114,10 @@ export const Home = () => {
 
 
  {/*ACADEMICS */}
-      <section className="bg-[#e5edf5] py-20 text-center" id="academics">
+      <section className="bg-[#e5edf5] py-10 md:py-20 text-center" id="academics">
         <div>
           <h1 className="mb-4 block text-[11px] font-bold uppercase tracking-[2.3px] text-[#f97316]">Our Academics</h1>
-          <h1 className="text-4xl block font-semibold tracking-tight leading-[1.13] text-[#172554] md:text-[44px]">Learning opportunities for every stage</h1>
+          <h1 className="text-3xl md:text-4xl block font-semibold tracking-tight leading-[1.13] text-[#172554] md:text-[44px]">Learning opportunities for every stage</h1>
         </div>
         
       <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 md:px-10">
@@ -207,12 +205,12 @@ export const Home = () => {
       </div>
       </section>
 
-      <section className="flex" id="campus">
-          <div className="flex gap-20 p-10 px-40">
-              <img className="w-150 h-120 object-cover" src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=85" alt="Modern school campus" />
+      <section className="flex flex-col md:flex-row" id="campus">
+          <div className="flex flex-col md:flex-row gap-10 p-10 md:p-20 lg:px-40">
+              <img className="w-full md:w-1/2 h-auto object-cover" src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=85" alt="Modern school campus" />
             <div className="campus-copy">
               <span className="mb-4 block text-[11px] font-bold uppercase tracking-[2.3px] text-[#f97316]">Our Campus</span>
-              <h2 className="text-4xl block font-semibold tracking-tight leading-[1.13] text-[#172554] md:text-[44px]">A learning environment designed for tomorrow</h2>
+              <h2 className="text-3xl md:text-4xl block font-semibold tracking-tight leading-[1.13] text-[#172554] md:text-[44px]">A learning environment designed for tomorrow</h2>
               <p className="text-[16px] mt-4 text-[#172554]">Purposeful spaces support curiosity, collaboration and exploration beyond the classroom.</p>
               <div className="facility-list p-2 flex flex-col gap-2 mt-2">
                 <div className="flex items-center gap-2">
@@ -268,23 +266,23 @@ export const Home = () => {
       Student Life
     </h1>
 
-    <h2 className="text-4xl block font-semibold tracking-tight leading-[1.13] text-[#172554] md:text-[44px]">
+    <h2 className="text-3xl md:text-4xl block font-semibold tracking-tight leading-[1.13] text-[#172554] md:text-[44px]">
       More than academics
     </h2>
 
-    <p className="text-[16px] mt-4 text-[#172554]">
+    <p className="text-[16px] mt-4 text-[#172554] px-6 md:px-0">
       Purposeful spaces support curiosity, collaboration and exploration beyond the classroom.
     </p>
   </div>
 
   {/* Image Grid */}
   <Link to="/student-life">
-  <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 p-6">
+  <div className="mx-auto grid max-w-6xl grid-cols-1 md:grid-cols-2 gap-4 p-6">
 
     {/* 01 - Student Life */}
     <div className="relative overflow-hidden rounded-xl">
       <img
-        className="h-112.5 w-full object-cover transition-transform duration-500 hover:scale-110"
+        className="h-53.75 md:h-112.5 w-full object-cover transition-transform duration-500 hover:scale-110"
         src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85"
         alt="Student Life"
       />
@@ -300,10 +298,10 @@ export const Home = () => {
     </div>
 
     {/* Right Side Grid */}
-    <div className="grid grid-rows-2 gap-4">
+    <div className="grid grid-cols-1 gap-4">
 
       {/* 02 and 03 */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
         {/* 02 - Arts & Culture */}
         <div className="relative overflow-hidden rounded-xl">
@@ -346,12 +344,12 @@ export const Home = () => {
       {/* 04 - Clubs & Communities */}
       <div className="relative overflow-hidden rounded-xl">
         <img
-          className="h-54.75 w-full object-cover transition-transform duration-500 hover:scale-110"
+          className="h-53.75 md:h-54.75 w-full object-cover transition-transform duration-500 hover:scale-110"
           src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=85"
           alt="School students"
         />
 
-        <div className="absolute bottom-3 left-4 flex items-center gap-3">
+        <div className="absolute bottom-3 left-3 flex items-center gap-2">
           <span className="rounded-full border border-white p-2 text-xs text-white">
             04
           </span>
