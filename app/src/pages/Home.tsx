@@ -364,6 +364,146 @@ export const Home = () => {
   </Link>
 </section>
 
+{
+/* NEWS AND UPDATES */}
+<section className="py-10 md:py-20 bg-white" id="news">
+  <div className="mx-auto max-w-7xl px-6 md:px-10 ">
+    {/* Section Heading */}
+    <div className="text-center">
+      <span className="mb-4 block text-[11px] font-bold uppercase tracking-[2.3px] text-[#f97316]">
+        LATEST UPDATES
+      </span>
+      <h2 className="text-3xl md:text-4xl leading-[1.13] tracking-tight text-[#172554] md:text-[44px]">
+        What's Happening at Raynott?
+      </h2>
+      <p className="mx-auto mt-4 max-w-3xl text-slate-600">
+        Stay connected with our vibrant school community. Discover the latest news, upcoming events, and important announcements from Raynott International School.
+      </p>
+    </div>
+
+    {/* News Cards */}
+    <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {/* Card 1 */}
+      <div className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl">
+        <div className="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=85"
+            alt="School Event"
+            className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        </div>
+        <div className="p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-600">
+              Events
+            </span>
+            <span className="text-xs text-slate-500">24 December 2026</span>
+          </div>
+          <h3 className="mb-2 text-lg font-bold text-[#172554]">
+            Annual Sports Day Celebration
+          </h3>
+          <p className="mb-4 text-sm leading-6 text-slate-600">
+            A day of friendly competition, teamwork, and athletic achievement for our students.
+          </p>
+          <Link to="/updates" className="font-bold text-[#f97316] hover:text-[#f97316] text-sm">
+            Read More &#10230;
+          </Link>
+        </div>
+      </div>
+
+      {/* Card 2 */}
+      <div className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl">
+        <div className="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=85"
+            alt="Science Fair"
+            className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        </div>
+        <div className="p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-600">
+              News
+            </span>
+            <span className="text-xs text-slate-500">24 December 2026</span>
+          </div>
+          <h3 className="mb-2 text-lg font-bold text-[#172554]">
+            Science Fair Inspires Young Innovators
+          </h3>
+          <p className="mb-4 text-sm leading-6 text-slate-600">
+            Our students showcased their creativity and scientific curiosity at the annual science fair.
+          </p>
+          <Link to="/updates" className="font-bold text-[#f97316] hover:text-[#f97316] text-sm">
+            Read More &#10230;
+          </Link>
+        </div>
+      </div>
+
+      {/* Card 3 */}
+      <div className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl">
+        <div className="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=85"
+            alt="Community Outreach"
+            className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        </div>
+        <div className="p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-600">
+              Announcement
+            </span>
+            <span className="text-xs text-slate-500">24 December 2026</span>
+          </div>
+          <h3 className="mb-2 text-lg font-bold text-[#172554]">
+            Community Service Initiative
+          </h3>
+          <p className="mb-4 text-sm leading-6 text-slate-600">
+            Fostering a sense of social responsibility and community engagement in our students.
+          </p>
+          <Link to="/updates" className="font-bold text-[#f97316] hover:text-[#f97316] text-sm">
+            Read More &#10230;
+          </Link>
+        </div>
+      </div>
+    </div>
+
+    {/* "Discover All" Button */}
+    <Link to="/updates"
+              className="flex justify-end items-center gap-2 font-bold text-center text-[#172554] mt-2 hover:text-[#f97316]"
+            >
+              
+        Discover News & Events <span aria-hidden="true" className="text-[#f97316]">→</span>
+            </Link>
+              <div className="flex justify-end "><hr className="mt-2 h-2 w-50 text-[#f97316] font-extrabold" /></div>
+  </div>
+</section>
+
+{/* ADMISSIONS CTA */}
+<section className="bg-[#e5edf5] py-10 md:py-20">
+  <div className="mx-auto max-w-7xl px-6 md:px-10 text-center">
+    <h2 className="text-3xl md:text-4xl font-bold leading-tight text-[#172554]">
+      Give Your Child a Bright Beginning
+    </h2>
+    <p className="mx-auto mt-4 max-w-3xl text-slate-600">
+      Discover an inspiring learning environment where curiosity, creativity and confidence grow. Take the first step towards your child's educational journey with Raynott International School.
+    </p>
+    <div className="mt-8 flex flex-col md:flex-row items-center justify-center gap-4">
+      <Link
+        to="/admissions"
+        className="w-full md:w-auto rounded-lg bg-[#f97316] px-8 py-3 font-bold text-white hover:bg-[#e78441] transition-colors"
+      >
+        Explore Admissions
+      </Link>
+      <Link
+        to="/contact"
+        className="w-full md:w-auto rounded-lg border border-[#172554] px-8 py-3 font-bold text-[#172554] hover:bg-[#172554] hover:text-white transition-colors"
+      >
+        Enquire Now
+      </Link>
+    </div>
+  </div>
+</section>
+
         <Footer />
-        <div />
       </div>)}

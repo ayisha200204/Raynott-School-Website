@@ -14,6 +14,8 @@ import { Gallery } from "./pages/Gallery"
 import { VisionMission } from "./pages/vision-mission"
 import { LeadershipMessages } from "./pages/leadership"
 import { Achievements } from "./pages/Achievements"
+import { ParentCorner } from "./pages/ParentCorner"
+import { StudentCorner } from "./pages/StudentCorner"
 
 export const routeMap = {
   home: "/",
@@ -29,7 +31,7 @@ export const routeMap = {
   updates: "/updates",
   parent: "/updates/parent-corner",
   student: "/updates/student-corner",
-  staff: "/login/staff",
+  // staff: "/login/staff",
   careers: "/careers",
   contact: "/contact",
 
@@ -51,6 +53,8 @@ export const App = () => {
       <Route path={routeMap.contact} element={<Contacts />} />
       <Route path={routeMap.gallery} element={<Gallery />} />
       <Route path={routeMap.achievements} element={<Achievements />} />
+      <Route path={routeMap.parent} element={<ParentCorner />} />
+      <Route path={routeMap.student} element={<StudentCorner />} />
     </Routes>
     </BrowserRouter>
   

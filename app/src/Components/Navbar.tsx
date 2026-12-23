@@ -19,7 +19,7 @@ export const Navbar = () => {
           <Link to="/admissions">Online Admission</Link>
           <Link to="/updates/parent-corner">Parent Login</Link>
           <Link to="/updates/student-corner">Student Login</Link>
-          <Link to="/login/staff">Staff Login</Link>
+          {/* <Link to="/login/staff">Staff Login</Link> */}
         </div>
       </div>
 
@@ -93,7 +93,7 @@ const NavLinks = () => (
       Academics
     </Link>
     <Link to="/admissions" className="hover:text-[#f97316]">
-      Admission
+      Admissions
     </Link>
     <Link to="/campus" className="hover:text-[#f97316]">
       Campus
