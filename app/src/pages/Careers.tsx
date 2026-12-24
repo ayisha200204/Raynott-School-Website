@@ -1,7 +1,53 @@
 
+import { useState } from 'react';
+import axios from 'axios';
 import { Footer } from "../Components/Footer";
 
 export const Careers = () => {
+
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    phoneNumber: '',
+    position: '',
+    qualification: '',
+    experience: '',
+    coverMessage: '',
+  });
+
+  const [formStatus, setFormStatus] = useState({
+    loading: false,
+    error: '',
+    success: '',
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormStatus({ loading: true, error: '', success: '' });
+
+    try {
+      const response = await axios.post('http://localhost:5000/api/careers/apply', formData);
+      setFormStatus({ loading: false, success: response.data.message, error: '' });
+      // Reset form
+      setFormData({
+        fullName: '',
+        email: '',
+        phoneNumber: '',
+        position: '',
+        qualification: '',
+        experience: '',
+        coverMessage: '',
+      });
+    } catch (error: any) {
+      const errorMessage = error.response?.data?.message || 'An unexpected error occurred. Please try again.';
+      setFormStatus({ loading: false, error: errorMessage, success: '' });
+    }
+  };
   return (
     <div>
       {/* CAREERS BANNER */}
@@ -76,14 +122,14 @@ export const Careers = () => {
               Interested in joining our team? Fill out the form below to submit your application.
             </p>
           </div>
-          <form className="mt-10 space-y-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="mt-10 space-y-6" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <input type="text" placeholder="Full Name" className="w-full p-3 rounded-md border border-slate-300" required />
-              <input type="email" placeholder="Email Address" className="w-full p-3 rounded-md border border-slate-300" required />
+              <input type="text" name="fullName" value={formData.fullName} onChange={handleInputChange} placeholder="Full Name" className="w-full p-3 rounded-md border border-slate-300" required />
+              <input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="Email Address" className="w-full p-3 rounded-md border border-slate-300" required />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <input type="tel" placeholder="Phone Number" className="w-full p-3 rounded-md border border-slate-300" required />
-              <select className="w-full p-3 rounded-md border border-slate-300" required>
+              <input type="tel" name="phoneNumber" value={formData.phoneNumber} onChange={handleInputChange} placeholder="Phone Number" className="w-full p-3 rounded-md border border-slate-300" required />
+              <select name="position" value={formData.position} onChange={handleInputChange} className="w-full p-3 rounded-md border border-slate-300" required>
                 <option value="">Position Interested In</option>
                 <option value="Teaching">Teaching</option>
                 <option value="Academic Coordination">Academic Coordination</option>
@@ -92,9 +138,9 @@ export const Careers = () => {
                 <option value="IT Support">IT Support</option>
               </select>
             </div>
-            <input type="text" placeholder="Educational Qualification" className="w-full p-3 rounded-md border border-slate-300" required />
-            <input type="text" placeholder="Relevant Experience (in years)" className="w-full p-3 rounded-md border border-slate-300" />
-            <textarea placeholder="Short Cover Message" rows={4} className="w-full p-3 rounded-md border border-slate-300" required></textarea>
+            <input type="text" name="qualification" value={formData.qualification} onChange={handleInputChange} placeholder="Educational Qualification" className="w-full p-3 rounded-md border border-slate-300" required />
+            <input type="text" name="experience" value={formData.experience} onChange={handleInputChange} placeholder="Relevant Experience (in years)" className="w-full p-3 rounded-md border border-slate-300" />
+            <textarea name="coverMessage" value={formData.coverMessage} onChange={handleInputChange} placeholder="Short Cover Message" rows={4} className="w-full p-3 rounded-md border border-slate-300" required></textarea>
             <div>
               <label className="block text-sm font-medium text-slate-700">Upload Resume (PDF/DOC/DOCX)</label>
               <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-300 border-dashed rounded-md">
@@ -114,10 +160,20 @@ export const Careers = () => {
               </div>
             </div>
             <div className="text-center">
-              <button type="submit" className="w-full md:w-auto rounded-lg bg-[#f97316] px-8 py-3 font-bold text-white hover:bg-[#e78441] transition-colors">
-                Submit Application
+              <button type="submit" disabled={formStatus.loading} className="w-full md:w-auto rounded-lg bg-[#f97316] px-8 py-3 font-bold text-white hover:bg-[#e78441] transition-colors disabled:bg-slate-400">
+                {formStatus.loading ? 'Submitting...' : 'Submit Application'}
               </button>
             </div>
+            {formStatus.error && 
+              <div className="p-4 text-center text-sm text-red-700 bg-red-100 rounded-lg">
+                {formStatus.error}
+              </div>
+            }
+            {formStatus.success && 
+              <div className="p-4 text-center text-sm text-green-700 bg-green-100 rounded-lg">
+                {formStatus.success}
+              </div>
+            }
           </form>
         </div>
       </section>

@@ -1,9 +1,60 @@
 
 import { useState } from "react";
+import axios from 'axios';
 import { Footer } from "../Components/Footer";
 
 export const Admissions = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const [formData, setFormData] = useState({
+    studentName: '',
+    dateOfBirth: '',
+    gender: '',
+    classApplyingFor: '',
+    previousSchool: '',
+    parentName: '',
+    phoneNumber: '',
+    email: '',
+    residentialAddress: '',
+    additionalRequirements: '',
+  });
+
+  const [formStatus, setFormStatus] = useState({
+    loading: false,
+    error: '',
+    success: '',
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormStatus({ loading: true, error: '', success: '' });
+
+    try {
+      const response = await axios.post('http://localhost:5000/api/admissions/enquire', formData);
+      setFormStatus({ loading: false, success: response.data.message, error: '' });
+      // Reset form
+      setFormData({
+        studentName: '',
+        dateOfBirth: '',
+        gender: '',
+        classApplyingFor: '',
+        previousSchool: '',
+        parentName: '',
+        phoneNumber: '',
+        email: '',
+        residentialAddress: '',
+        additionalRequirements: '',
+      });
+    } catch (error: any) {
+      const errorMessage = error.response?.data?.message || 'An unexpected error occurred. Please try again.';
+      setFormStatus({ loading: false, error: errorMessage, success: '' });
+    }
+  };
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -133,18 +184,18 @@ Begin your child's inspiring educational journey with us.        </h3>
               Have questions? Fill out the form below, and our admissions team will get in touch with you shortly.
             </p>
           </div>
-          <form className="mt-10 space-y-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="mt-10 space-y-6" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <input type="text" placeholder="Student Name" className="w-full p-3 rounded-md border border-slate-300" required />
-              <input type="date" placeholder="Date of Birth" className="w-full p-3 rounded-md border border-slate-300" required />
+              <input type="text" name="studentName" value={formData.studentName} onChange={handleInputChange} placeholder="Student Name" className="w-full p-3 rounded-md border border-slate-300" required />
+              <input type="date" name="dateOfBirth" value={formData.dateOfBirth} onChange={handleInputChange} placeholder="Date of Birth" className="w-full p-3 rounded-md border border-slate-300" required />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <select className="w-full p-3 rounded-md border border-slate-300" required>
+              <select name="gender" value={formData.gender} onChange={handleInputChange} className="w-full p-3 rounded-md border border-slate-300" required>
                 <option value="">Select Gender</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
               </select>
-              <select className="w-full p-3 rounded-md border border-slate-300" required>
+              <select name="classApplyingFor" value={formData.classApplyingFor} onChange={handleInputChange} className="w-full p-3 rounded-md border border-slate-300" required>
                 <option value="">Class Applying For</option>
                 <option value="Pre-Primary">Pre-Primary</option>
                 <option value="Primary">Primary</option>
@@ -153,14 +204,14 @@ Begin your child's inspiring educational journey with us.        </h3>
                 <option value="Senior Secondary">Senior Secondary</option>
               </select>
             </div>
-            <input type="text" placeholder="Previous School (if applicable)" className="w-full p-3 rounded-md border border-slate-300" />
-            <input type="text" placeholder="Parent/Guardian Name" className="w-full p-3 rounded-md border border-slate-300" required />
+            <input type="text" name="previousSchool" value={formData.previousSchool} onChange={handleInputChange} placeholder="Previous School (if applicable)" className="w-full p-3 rounded-md border border-slate-300" />
+            <input type="text" name="parentName" value={formData.parentName} onChange={handleInputChange} placeholder="Parent/Guardian Name" className="w-full p-3 rounded-md border border-slate-300" required />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <input type="tel" placeholder="Phone Number" className="w-full p-3 rounded-md border border-slate-300" required />
-              <input type="email" placeholder="Email Address" className="w-full p-3 rounded-md border border-slate-300" required />
+              <input type="tel" name="phoneNumber" value={formData.phoneNumber} onChange={handleInputChange} placeholder="Phone Number" className="w-full p-3 rounded-md border border-slate-300" required />
+              <input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="Email Address" className="w-full p-3 rounded-md border border-slate-300" required />
             </div>
-            <textarea placeholder="Residential Address" rows={3} className="w-full p-3 rounded-md border border-slate-300" required></textarea>
-            <textarea placeholder="Additional Requirements or Questions" rows={3} className="w-full p-3 rounded-md border border-slate-300"></textarea>
+            <textarea name="residentialAddress" value={formData.residentialAddress} onChange={handleInputChange} placeholder="Residential Address" rows={3} className="w-full p-3 rounded-md border border-slate-300" required></textarea>
+            <textarea name="additionalRequirements" value={formData.additionalRequirements} onChange={handleInputChange} placeholder="Additional Requirements or Questions" rows={3} className="w-full p-3 rounded-md border border-slate-300"></textarea>
             <div>
               <label className="block text-sm font-medium text-slate-700">Upload Documents (Optional)</label>
               <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-300 border-dashed rounded-md">
@@ -180,10 +231,20 @@ Begin your child's inspiring educational journey with us.        </h3>
               </div>
             </div>
             <div className="text-center">
-              <button type="submit" className="w-full md:w-auto rounded-lg bg-[#f97316] px-8 py-3 font-bold text-white hover:bg-[#e78441] transition-colors">
-                Submit Enquiry
+              <button type="submit" disabled={formStatus.loading} className="w-full md:w-auto rounded-lg bg-[#f97316] px-8 py-3 font-bold text-white hover:bg-[#e78441] transition-colors disabled:bg-slate-400">
+                {formStatus.loading ? 'Submitting...' : 'Submit Enquiry'}
               </button>
             </div>
+            {formStatus.error && 
+              <div className="p-4 text-center text-sm text-red-700 bg-red-100 rounded-lg">
+                {formStatus.error}
+              </div>
+            }
+            {formStatus.success && 
+              <div className="p-4 text-center text-sm text-green-700 bg-green-100 rounded-lg">
+                {formStatus.success}
+              </div>
+            }
           </form>
         </div>
       </section>

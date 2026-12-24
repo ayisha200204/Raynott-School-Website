@@ -1,10 +1,44 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Footer } from "../Components/Footer";
 import { Eye, EyeOff } from "lucide-react";
+import axios from 'axios';
 
 export const StudentCorner = () => {
+  const [email, setEmail] = useState(''); // Using email for login for consistency
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [formStatus, setFormStatus] = useState({ loading: false, success: '', error: '' });
+
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormStatus({ loading: true, success: '', error: '' });
+
+    if (!email || !password) {
+      setFormStatus({ loading: false, success: '', error: 'Please fill in both fields.' });
+      return;
+    }
+
+    try {
+      const { data } = await axios.post('http://localhost:5000/api/auth/login', {
+        email, // The backend uses email to find the user
+        password,
+      });
+
+      localStorage.setItem('userInfo', JSON.stringify(data));
+      setFormStatus({ loading: false, success: 'Login successful! Redirecting...', error: '' });
+
+      setTimeout(() => {
+        navigate('/'); // Or navigate to a dedicated student dashboard
+      }, 1500);
+
+    } catch (error: any) {
+      const errorMessage = error.response?.data?.message || 'An unexpected error occurred. Please try again.';
+      setFormStatus({ loading: false, success: '', error: errorMessage });
+    }
+  };
 
   return (
     <div>
@@ -32,17 +66,19 @@ export const StudentCorner = () => {
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-8 shadow-lg">
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="studentId" className="block text-sm font-medium text-slate-700">
-                  Student ID / Username
+                  Student Email
                 </label>
                 <div className="mt-1">
                   <input
                     type="text"
                     id="studentId"
-                    autoComplete="username"
+                    autoComplete="email"
                     required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     className="w-full p-3 rounded-md border border-slate-300"
                   />
                 </div>
@@ -58,6 +94,8 @@ export const StudentCorner = () => {
                     id="password"
                     autoComplete="current-password"
                     required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                     className="w-full p-3 rounded-md border border-slate-300"
                   />
                   <button
@@ -93,12 +131,24 @@ export const StudentCorner = () => {
               <div>
                 <button
                   type="submit"
-                  className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#172554] hover:bg-[#305c9a] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#172554]"
+                  disabled={formStatus.loading}
+                  className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#172554] hover:bg-[#305c9a] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#172554] disabled:opacity-50"
                 >
-                  Log In
+                  {formStatus.loading ? 'Logging in...' : 'Log In'}
                 </button>
               </div>
             </form>
+
+            {formStatus.success && (
+              <div className="mt-4 text-center text-sm font-medium text-green-600">
+                {formStatus.success}
+              </div>
+            )}
+            {formStatus.error && (
+              <div className="mt-4 text-center text-sm font-medium text-red-600">
+                {formStatus.error}
+              </div>
+            )}
           </div>
         </div>
       </section>
